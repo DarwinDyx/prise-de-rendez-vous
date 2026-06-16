@@ -1,0 +1,73 @@
+GUIDE DE TRANSFERT DU PROJET : CLINIQUE RDV
+=========================================
+
+Pour installer ce projet sur un nouvel ordinateur, suivez ces étapes dans l'ordre :
+
+1. PRÉREQUIS
+------------
+- Installer Node.js (version 18 ou supérieure) : https://nodejs.org/
+- Installer XAMPP (ou un serveur MySQL) et lancer les modules Apache et MySQL.
+
+2. CONFIGURATION DE LA BASE DE DONNÉES
+--------------------------------------
+- Ouvrez phpMyAdmin (http://localhost/phpmyadmin).
+- Créez une nouvelle base de données nommée : clinique_rdv
+- (Optionnel) Importez le fichier backend/schema.sql si vous voulez la structure seule.
+
+3. INSTALLATION DES DÉPENDANCES
+-------------------------------
+Ouvrez un terminal dans le dossier du projet :
+
+# Pour le Backend
+cd backend
+npm install
+
+# Pour le Frontend
+cd ../frontend
+npm install
+
+4. CONFIGURATION DE L'ENVIRONNEMENT (.env)
+------------------------------------------
+Dans le dossier 'backend', créez un fichier nommé ".env" (s'il n'existe pas) et copiez ceci dedans :
+
+PORT=8000
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=clinique_rdv
+
+# Pour l'envoi réel de mail (Gmail)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=tsioryraveloson25@gmail.com
+SMTP_PASS=VOTRE_MOT_DE_PASSE_APPLICATION_16_CHARS
+SMTP_SECURE=false
+
+5. INITIALISATION DES DONNÉES
+-----------------------------
+Dans le dossier 'backend', lancez cette commande pour créer les médecins et les créneaux de la semaine :
+node init-db.js
+
+6. LANCEMENT DU PROJET
+----------------------
+Vous devez ouvrir TROIS terminaux différents :
+
+Terminal 1 (Le Serveur API) :
+cd backend
+npm run dev
+
+Terminal 2 (Interface Patient - Port 5173) :
+cd frontend
+npm run dev
+
+Terminal 3 (Interface Médecin - Port 5174) :
+cd frontend
+npm run dev-medecin
+
+7. ACCÈS AUX INTERFACES
+-----------------------
+- Mode Client : http://localhost:5173
+- Espace Médecin : http://localhost:5174
+
+Note : Assurez-vous que le port 8000 est libre avant de lancer le backend.
